@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GörBil • Görsel Tahmin</title>
-<link rel="stylesheet" href="style.css?v=room1">
+<link rel="stylesheet" href="style.css?v=fast1">
 <header><strong><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#623deb"/><path d="M4 20Q20 -1 36 20Q20 41 4 20" fill="white"/><circle cx="20" cy="20" r="7"/><circle cx="22" cy="17" r="2" fill="white"/></svg>Gör<span>Bil</span></strong><select id="displayMode" aria-label="Ekran boyutu"><option value="auto">Ekran · Otomatik</option><option value="tv">TV modu</option><option value="desktop">Bilgisayar</option></select><button id="help">?　Nasıl oynanır?</button></header>
 <main>
 <section id="home">
@@ -19,7 +19,7 @@
 </form></div>
 <div class="gallery"><div id="pictures"></div><div id="count"></div></div>
 </section>
-<section hidden id="game"><aside></aside><article><div class="gamebar"><small id="turn"></small><button id="pause" disabled><span aria-hidden="true">Ⅱ</span> Durdur</button></div><div id="frame"><div class="stage"><img id="photo" alt="Tahmin edilecek görsel"></div><strong id="category"></strong></div>
+<section hidden id="game"><aside></aside><article><div class="gamebar"><small id="turn"></small><button id="pause" disabled><span aria-hidden="true">Ⅱ</span> Durdur</button></div><div id="frame"><div class="stage"><div id="loadingCard" role="status" hidden>Görseller hazırlanıyor…</div><img id="photo" alt="Tahmin edilecek görsel"></div><strong id="category"></strong></div>
 <div id="actions"><button data-action="yes">✓ Doğru<sub>+1 puan</sub></button><button data-action="pass">» Pas<sub>−1 sn</sub></button></div></article><aside></aside></section>
 <section hidden id="end"><small>OYUN BİTTİ</small><h2 id="winner"></h2><p id="reason"></p><p id="scores"></p><button class="primary" id="again">Tekrar oyna</button><button id="edit">Oyuncuları değiştir</button><details><summary>Görseller ve cevaplar</summary><div id="historyList"></div></details></section>
 <section hidden id="lobby" class="roomPanel">
@@ -44,5 +44,5 @@
 <button id="allCategories" aria-pressed="true">Rastgele · Tüm kategoriler</button>
 <div id="options"></div>
 <div class="pickFoot"><span id="pickCount" aria-live="polite"></span><button id="done">Tamam</button></div>
-</dialog><script src="cards.js"></script><script src="game.js?v=room1"></script><script src="room-peer.js"></script><script src="room-qr.js"></script><script src="room.js"></script>
+</dialog><script src="cards.js?v=fast1"></script><script src="game.js?v=fast1"></script><script src="room-peer.js"></script><script src="room-qr.js"></script><script src="room.js?v=fast1"></script>
 </html>

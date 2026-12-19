@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('aside')],inputs=[...document.querySelectorAll('#setup input')]
-for(const name of ['Kapadokya','Lionel Messi','Kaplan','Baklava']){
+for(const [i,name] of ['Kapadokya','Lionel Messi','Kaplan','Baklava'].entries()){
  const img=new Image()
- img.src=cards.find(c=>c.answer===name).file
+ img.src='media-v1/menu'+i+'.webp'
  img.alt=name
  $('pictures').append(img)
 }
@@ -84,6 +84,35 @@ function shuffle(list){
  }
  return list
 }
+// Limit background traffic while keeping the next ten images in browser memory.
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{})
+}
+const warmImages=new Map()
+let queue=[],inFlight=0,questionId=0
+function prefetch(files){
+ const wanted=new Set(files.slice(0,10))
+ for(const file of warmImages.keys())if(!wanted.has(file))warmImages.delete(file)
+ queue=[...wanted].filter(file=>!warmImages.has(file))
+ pumpImages()
+}
+function pumpImages(){
+ while(inFlight<2&&queue.length){
+  const file=queue.shift()
+  const img=new Image()
+  img.fetchPriority='low'
+  inFlight++
+  warmImages.set(file,img)
+  img.onload=img.onerror=()=>{
+   img.onload=img.onerror=null
+   if(!img.naturalWidth&&warmImages.get(file)===img)warmImages.delete(file)
+   inFlight--
+   pumpImages()
+  }
+  img.src=file
+ }
+}
+function upcoming(){return deck.slice(-10).reverse().map(c=>c.file)}
 function start(){
  room?.begin()
  players=inputs.map(input=>({name:input.value.trim(),ms:30000,points:0}))
@@ -122,8 +151,30 @@ function showCard(){
  $('category').textContent=card.dish?'Dünya mutfakları · Hangi ülke?':card.category
  draw()
  const img=$('photo')
+ const id=++questionId
+ const first=log.length===1
+ const prepareUntil=Date.now()+2200
+ $('loadingCard').textContent=first?'Görseller hazırlanıyor…':'Görsel yükleniyor…'
+ $('loadingCard').hidden=!first
+ if(!first)setTimeout(()=>{if(id===questionId&&img.style.visibility==='hidden')$('loadingCard').hidden=false},180)
  $('pause').disabled=true
+ img.fetchPriority='high'
  img.onload=()=>{
+  if(typeof window!=='undefined'&&first)waitForBuffer()
+  else reveal()
+ }
+ function waitForBuffer(){
+  if(id!==questionId)return
+  const next=deck.slice(-2)
+  if(Date.now()<prepareUntil&&next.some(c=>!warmImages.get(c.file)?.naturalWidth)){
+   setTimeout(waitForBuffer,70)
+   return
+  }
+  reveal()
+ }
+ function reveal(){
+  if(id!==questionId)return
+  $('loadingCard').hidden=true
   fitPhoto()
   img.style.visibility='visible'
   $('pause').disabled=false
@@ -135,7 +186,7 @@ function showCard(){
  concealAnswer(img,card)
  img.style.visibility='hidden'
  img.src=card.file
- if(deck.length)new Image().src=deck.at(-1).file
+ prefetch(upcoming())
 }
 function draw(){
  panels.forEach((el,i)=>{
@@ -167,6 +218,7 @@ $('actions').onclick=e=>{
  advance(action==='pass')
 }
 function finish(){
+ questionId++;prefetch([])
  room?.end()
  running=false
  screen('end')
@@ -223,6 +275,7 @@ $('paused').oncancel=e=>{
  $('resume').click()
 }
 $('menu').onclick=()=>{
+ questionId++;prefetch([])
  room?.leave()
  $('paused').close()
  screen('home')
@@ -250,3 +303,4 @@ function concealAnswer(img, card) {
   img.style.transform = 'translateY('+mask/2+'%)'
  }
 }
+

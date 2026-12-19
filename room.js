@@ -23,6 +23,7 @@ room=(()=>{
  }
  for(const id of ['local','host','judge'])$(id).onclick=()=>choose(id)
  function clear(){
+  questionId++;prefetch([])
   clearTimeout(deadline);clearTimeout(handshake)
   const old=peer
   peer=link=candidate=previous=remote=null
@@ -124,7 +125,7 @@ room=(()=>{
   if(!hosting||!link?.open)return
   const current=phase==='idle'?null:log.at(-1)
   send({kind:'state',phase,version,active,players:phase==='idle'?null:players,
-   file:current?.file,undo:!!previous,reason:phase==='end'?$('winner').textContent:''})
+   next:current&&phase!=='end'?upcoming():[],file:current?.file,undo:!!previous,reason:phase==='end'?$('winner').textContent:''})
  }
  function change(next){phase=next;version++;sync()}
  function lost(c){
@@ -197,7 +198,14 @@ room=(()=>{
   $('refTurn').textContent=s.phase==='end'?s.reason:s.phase==='paused'?'Maç durdu':'Sıradaki oyuncu · '+s.players[s.active].name
   $('refCategory').textContent=card?.category||''
   $('answer').textContent=card?.answer||'Görsel hazırlanıyor…'
-  if(card&&$('original').getAttribute('src')!==card.file)$('original').src=card.file
+  if(card&&$('original').getAttribute('src')!==card.file){
+   const img=$('original')
+   img.style.visibility='hidden'
+   img.onload=()=>{img.style.visibility='visible'}
+   img.fetchPriority='high'
+   img.src=card.file
+  }
+  if(Array.isArray(s.next))prefetch(s.next.slice(0,10).filter(file=>byFile.has(file)))
   $('hold').textContent=s.phase==='end'?'Rövanş':s.phase==='paused'?'Devam et':'Durdur'
   for(const b of $('decisions').children)b.disabled=s.phase!=='play'
   $('undo').disabled=!s.undo||s.phase!=='play'
