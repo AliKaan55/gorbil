@@ -264,7 +264,6 @@ body:has(#game:not([hidden])) header{display:none}
 #refCategory{font-size:.86em;color:var(--purple)}
 #refTurn{overflow-wrap:anywhere}
 #decisions button:first-child{background:#67e5ae}
-#decisions button:nth-child(2){background:#ffafa7}
 #decisions button:last-child{background:#ffdc62}
 #ref button:disabled{opacity:.55;cursor:default}
 #ref #disconnect{justify-self:center;margin:0;background:none;border:none;box-shadow:none;text-decoration:underline}

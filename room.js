@@ -171,12 +171,12 @@ room=(()=>{
    deck=previous.deck;log=previous.log;previous=null
    showCard();return
   }
-  if(!['yes','pass','wrong'].includes(action))return
+  if(!['yes','pass'].includes(action))return
   previous={players:players.map(p=>({...p})),active,deck:[...deck,log.at(-1)],log:log.slice(0,-1)}
   const p=players[active]
   if(action==='yes')p.points++
-  else p.ms=Math.max(0,p.ms-(action==='pass'?1000:3000))
-  advance(action!=='yes')
+  else p.ms=Math.max(0,p.ms-1000)
+  advance(action==='pass')
  }
  const byFile=new Map(cards.map(c=>[c.file,c]))
  function render(s){

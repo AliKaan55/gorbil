@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GörBil • Görsel Tahmin</title>
-<link rel="stylesheet" href="style.css?v=turn2">
+<link rel="stylesheet" href="style.css?v=duo3">
 <header><strong><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#623deb"/><path d="M4 20Q20 -1 36 20Q20 41 4 20" fill="white"/><circle cx="20" cy="20" r="7"/><circle cx="22" cy="17" r="2" fill="white"/></svg>Gör<span>Bil</span></strong><select id="displayMode" aria-label="Ekran boyutu"><option value="auto">Ekran · Otomatik</option><option value="tv">TV modu</option><option value="desktop">Bilgisayar</option></select><button id="help">?　Nasıl oynanır?</button></header>
 <main>
 <section id="home">
@@ -33,16 +33,16 @@
 <div id="refScores"><div></div><div></div></div>
 <strong id="refTurn"></strong><img id="original" alt="Sansürsüz görsel">
 <div id="refCategory"></div><h2 id="answer"></h2>
-<div id="decisions"><button data-call="yes">Doğru<sub>+1 puan</sub></button><button data-call="wrong">Yanlış<sub>−3 sn</sub></button><button data-call="pass">Pas<sub>−1 sn</sub></button></div>
+<div id="decisions"><button data-call="yes">Doğru<sub>+1 puan</sub></button><button data-call="pass">Pas<sub>−1 sn</sub></button></div>
 <div id="tools"><button id="undo">Geri al</button><button id="hold">Durdur</button></div>
 <button id="disconnect">Odadan ayrıl</button></section>
 </main>
-<dialog><h2>Nasıl oynanır?</h2>TV’de <strong>Oda oluştur</strong> seçin. Hakem QR kodunu tarasın veya <strong>Hakem ol</strong> bölümüne kodu girsin. İki ekrandaki eşleşme numarasını karşılaştırıp TV’den onaylayın. Hakemli oyunda yanlış cevap 3 saniye götürür, sıra değişmez.<p>Her oyuncunun 30 saniyesi var. İlk oyuncu başlar.</p> Bir veya daha fazla kategori seçebilirsiniz. Rastgele seçerseniz tüm kategorilerden görseller gelir. Görseli tahmin edip cevabınızı sesli söyleyin. Kararı birlikte verip ilgili düğmeye basın.<p><strong>Doğru</strong> bir puan kazandırır ve sıra diğer oyuncuya geçer.</p><p><strong>Pas</strong> bir saniye götürür. Görsel değişir, sıra sizde kalır. Pas hakkı sınırsızdır.</p>Yalnızca sırası gelenin süresi azalır. Bir oyuncunun süresi bittiği anda, puanlar ne olursa olsun rakibi kazanır. Pas cezası da süreyi bitirebilir.<form method="dialog"><button class="primary">Anladım</button></form></dialog>
+<dialog><h2>Nasıl oynanır?</h2>TV’de <strong>Oda oluştur</strong> seçin. Hakem QR kodunu tarasın veya <strong>Hakem ol</strong> bölümüne kodu girsin. İki ekrandaki eşleşme numarasını karşılaştırıp TV’den onaylayın.<p>Her oyuncunun 30 saniyesi var. İlk oyuncu başlar.</p> Bir veya daha fazla kategori seçebilirsiniz. Rastgele seçerseniz tüm kategorilerden görseller gelir. Görseli tahmin edip cevabınızı sesli söyleyin. Kararı birlikte verip ilgili düğmeye basın.<p><strong>Doğru</strong> bir puan kazandırır ve sıra diğer oyuncuya geçer.</p><p><strong>Pas</strong> bir saniye götürür. Görsel değişir, sıra sizde kalır. Pas hakkı sınırsızdır.</p>Yalnızca sırası gelenin süresi azalır. Bir oyuncunun süresi bittiği anda, puanlar ne olursa olsun rakibi kazanır. Pas cezası da süreyi bitirebilir.<form method="dialog"><button class="primary">Anladım</button></form></dialog>
 <dialog id="paused" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Oyun durdu</h2>Süreler durdu. Menüye dönersen bu maç sona erer.<button class="primary" id="resume" autofocus>Devam et</button><button id="menu">Menüye dön</button></dialog><dialog id="picker" aria-labelledby="pickTitle">
 <h2 id="pickTitle">Kategori seç</h2>
 <div>Bir veya daha fazla kategori işaretle.</div>
 <button id="allCategories" aria-pressed="true">Rastgele · Tüm kategoriler</button>
 <div id="options"></div>
 <div class="pickFoot"><span id="pickCount" aria-live="polite"></span><button id="done">Tamam</button></div>
-</dialog><script src="cards.js?v=turn2"></script><script src="game.js?v=turn2"></script><script src="room-peer.js"></script><script src="room-qr.js"></script><script src="room.js?v=turn2"></script>
+</dialog><script src="cards.js?v=duo3"></script><script src="game.js?v=duo3"></script><script src="room-peer.js"></script><script src="room-qr.js"></script><script src="room.js?v=duo3"></script>
 </html>
