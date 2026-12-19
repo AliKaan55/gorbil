@@ -288,3 +288,32 @@ body:has(#ref:not([hidden])) main{min-height:100vh;padding:12px 0}
 #loadingCard::before{content:"";justify-self:center;width:32px;height:32px;border:4px solid #ded5ff;border-top-color:var(--purple);border-radius:50%;animation:waitspin .9s linear infinite}
 @keyframes waitspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#loadingCard::before{animation:none}}
+
+/* Oyuncu rengi yalnızca aktif panelde nefes alır. */
+#game aside,#refScores div{
+ position:relative;isolation:isolate;
+ --base:#e2d9ff;--light:#ae95ff;--glow:#7643fa;
+}
+#game aside:last-child,#refScores div:last-child{
+ --base:#ffe3c8;--light:#ffaa61;--glow:#ff7723;
+}
+#game aside.active,#refScores div.active{
+ background:var(--base);box-shadow:inset 0 0 0 3px var(--glow)
+}
+#game aside.active::before,#refScores div.active::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:var(--light);box-shadow:inset 0 0 clamp(20px,3vw,88px) var(--glow);
+ animation:turnBreath 2.6s ease-in-out infinite
+}
+@keyframes turnBreath{0%,100%{opacity:.08}50%{opacity:1}}
+#game aside.active.urgent,#refScores div.active.urgent{
+ --base:#95112a;--light:#d21e33;--glow:#ff5962;color:white
+}
+#game aside.urgent b{color:var(--ink);background:white}
+#game aside.urgent .track{background:#ffffff50}
+#game aside.urgent .track div{background:white}
+#game aside.urgent::before,#refScores div.active.urgent::before{animation-duration:1.4s}
+#refScores div.active.still::before,body:has(#paused[open]) #game aside.active::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ #game aside.active::before,#refScores div.active::before{animation:none;opacity:.6}
+}

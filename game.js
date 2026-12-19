@@ -113,7 +113,33 @@ function pumpImages(){
  }
 }
 function upcoming(){return deck.slice(-10).reverse().map(c=>c.file)}
+// Open audio from a local gesture, including when the referee starts the match.
+let countdownAudio
+const sounded=[0,0]
+function enableCountdown(){
+ if(typeof window==='undefined')return
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return
+  if(!countdownAudio)countdownAudio=new Audio()
+  if(countdownAudio.state==='suspended')countdownAudio.resume().catch(()=>{})
+ }catch{}
+}
+function countdownTone(second){
+ const ctx=countdownAudio
+ if(!ctx||ctx.state!=='running')return
+ const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain()
+ osc.frequency.value=second===1?1040:780
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(.13,t+.012)
+ gain.gain.exponentialRampToValueAtTime(.0001,t+.16)
+ osc.connect(gain)
+ gain.connect(ctx.destination)
+ osc.start(t)
+ osc.stop(t+.17)
+}
 function start(){
+ sounded.fill(0)
  room?.begin()
  players=inputs.map(input=>({name:input.value.trim(),ms:30000,points:0}))
  active=starter
@@ -180,6 +206,7 @@ function showCard(){
   $('pause').disabled=false
   last=performance.now()
   running=true
+  draw()
   room?.ready()
  }
  img.onerror=()=>{log.pop();pool=pool.filter(c=>c!==card);showCard()}
@@ -189,8 +216,14 @@ function showCard(){
  prefetch(upcoming())
 }
 function draw(){
+ const remaining=Math.ceil(players[active].ms/1000)
+ if(running&&remaining!==sounded[active]){
+  sounded[active]=remaining
+  if(remaining>0&&remaining<=5)countdownTone(remaining)
+ }
  panels.forEach((el,i)=>{
  const ms=players[i].ms
+ el.classList.toggle('urgent',i===active&&ms>0&&ms<=5000)
  el.querySelector('output').textContent=(Math.ceil(ms/100)/10).toFixed(1).replace('.',',')+' sn'
  el.querySelector('.track div').style.width=ms/300+'%'
  })
@@ -249,6 +282,7 @@ $('setup').onsubmit=e=>{
  if(a.value.trim().toLocaleLowerCase('tr')===b.value.trim().toLocaleLowerCase('tr')){
  b.setCustomValidity('Farklı bir takma ad girin.');return b.reportValidity()
  }
+ enableCountdown()
  starter=0
  if(room?.hostSelected)room.create()
  else start()

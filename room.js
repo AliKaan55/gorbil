@@ -214,7 +214,9 @@ room=(()=>{
  function updateScores(s){
   s.players.forEach((p,i)=>{
    const b=$('refScores').children[i]
-   b.classList.toggle('active',s.active===i)
+   b.classList.toggle('active',s.active===i&&s.phase!=='end')
+   b.classList.toggle('urgent',s.active===i&&p.ms>0&&p.ms<=5000)
+   b.classList.toggle('still',s.phase!=='play')
    b.textContent=p.name+' · '+p.points+' puan\n'+(Math.ceil(p.ms/100)/10).toFixed(1).replace('.',',')+' sn'
   })
  }
