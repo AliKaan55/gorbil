@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GörBil • Görsel Tahmin</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#623deb"/><path d="M4 20Q20 -1 36 20Q20 41 4 20" fill="white"/><circle cx="20" cy="20" r="7"/><circle cx="22" cy="17" r="2" fill="white"/></svg>Gör<span>Bil</span></strong><select id="displayMode" aria-label="Ekran boyutu"><option value="auto">Ekran · Otomatik</option><option value="tv">TV modu</option><option value="desktop">Bilgisayar</option></select><button id="help">?　Nasıl oynanır?</button></header>
+<main>
+<section id="home">
+<div class="intro">
+<small>İKİ KİŞİLİK GÖRSEL TAHMİN</small>
+<h1>Görseli bil,<br><em>puanı kap!</em></h1>
+<form id="setup">
+<div class="pair"><label><b>1</b> Oyuncu 1<input required maxlength="16" placeholder="Takma ad" autocomplete="off"></label><label><b>2</b> Oyuncu 2<input required maxlength="16" placeholder="Takma ad" autocomplete="off"></label></div>
+<div class="choice">Kategoriler<button id="mode" type="button" aria-haspopup="dialog" aria-controls="picker">Rastgele · Tüm kategoriler</button></div>
+<button class="primary">Oyuna başla <span>→</span></button>
+</form></div>
+<div class="gallery"><div id="pictures"></div><div id="count"></div></div>
+</section>
+<section hidden id="game"><aside></aside><article><div class="gamebar"><small id="turn"></small><button id="pause" disabled><span aria-hidden="true">Ⅱ</span> Durdur</button></div><div id="frame"><div class="stage"><img id="photo" alt="Tahmin edilecek görsel"></div><strong id="category"></strong></div>
+<div id="actions"><button data-action="yes">✓ Doğru<sub>+1 puan</sub></button><button data-action="pass">» Pas<sub>−1 sn</sub></button></div></article><aside></aside></section>
+<section hidden id="end"><small>OYUN BİTTİ</small><h2 id="winner"></h2><p id="reason"></p><p id="scores"></p><button class="primary" id="again">Tekrar oyna</button><button id="edit">Oyuncuları değiştir</button><details><summary>Görseller ve cevaplar</summary><div id="historyList"></div></details></section>
+</main>
+<dialog><h2>Nasıl oynanır?</h2>Her oyuncunun 30 saniyesi var. İlk oyuncu başlar. Bir veya daha fazla kategori seçebilirsiniz. Rastgele seçerseniz tüm kategorilerden görseller gelir. Görseli tahmin edip cevabınızı sesli söyleyin. Kararı birlikte verip ilgili düğmeye basın.<p><strong>Doğru</strong> bir puan kazandırır ve sıra diğer oyuncuya geçer.</p><p><strong>Pas</strong> bir saniye götürür. Görsel değişir, sıra sizde kalır. Pas hakkı sınırsızdır.</p>Yalnızca sırası gelenin süresi azalır. Bir oyuncunun süresi bittiği anda, puanlar ne olursa olsun rakibi kazanır. Pas cezası da süreyi bitirebilir.<form method="dialog"><button class="primary">Anladım</button></form></dialog>
+<dialog id="paused" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Oyun durdu</h2>Süreler durdu. Menüye dönersen bu maç sona erer.<button class="primary" id="resume" autofocus>Devam et</button><button id="menu">Menüye dön</button></dialog><dialog id="picker" aria-labelledby="pickTitle">
+<h2 id="pickTitle">Kategori seç</h2>
+<div>Bir veya daha fazla kategori işaretle.</div>
+<button id="allCategories" aria-pressed="true">Rastgele · Tüm kategoriler</button>
+<div id="options"></div>
+<div class="pickFoot"><span id="pickCount" aria-live="polite"></span><button id="done">Tamam</button></div>
+</dialog><script src="cards.js"></script><script src="game.js"></script>
+</html>
