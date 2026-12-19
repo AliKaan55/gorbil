@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('aside')],inputs=[...document.querySelectorAll('input')]
+const $=id=>document.getElementById(id), panels=[...document.querySelectorAll('aside')],inputs=[...document.querySelectorAll('#setup input')]
 for(const name of ['Kapadokya','Lionel Messi','Kaplan','Baklava']){
  const img=new Image()
  img.src=cards.find(c=>c.answer===name).file
@@ -75,6 +75,7 @@ $('allCategories').onclick=()=>{selected.clear();updateChoices()}
 mode.onclick=()=>$('picker').showModal()
 $('done').onclick=()=>$('picker').close()
 updateChoices()
+let room=null
 let pool,players,active,deck,log,last,running=false,starter=0
 function shuffle(list){
  for(let i=list.length-1;i>0;i--){
@@ -84,6 +85,7 @@ function shuffle(list){
  return list
 }
 function start(){
+ room?.begin()
  players=inputs.map(input=>({name:input.value.trim(),ms:30000,points:0}))
  active=starter
  pool=selected.size?[...selected].flatMap(name=>categories.get(name)):cards
@@ -111,6 +113,7 @@ function showCard(){
  const card=deck.pop()
  if(!card)return finish()
  log.push(card)
+ room?.loading()
  panels.forEach((el,i)=>{
  el.classList.toggle('active',i===active)
  el.querySelector('strong').textContent=players[i].points
@@ -126,6 +129,7 @@ function showCard(){
   $('pause').disabled=false
   last=performance.now()
   running=true
+  room?.ready()
  }
  img.onerror=()=>{log.pop();pool=pool.filter(c=>c!==card);showCard()}
  concealAnswer(img,card)
@@ -156,13 +160,14 @@ function tick(){
 setInterval(()=>{if(tick())draw()},40)
 $('actions').onclick=e=>{
  const action=e.target.closest('button')?.dataset.action
- if(!['yes','pass'].includes(action)||!tick())return
+ if(room?.hosting||!['yes','pass'].includes(action)||!tick())return
  const p=players[active]
  if(action==='yes')p.points++
  else p.ms=Math.max(0,p.ms-1000)
  advance(action==='pass')
 }
 function finish(){
+ room?.end()
  running=false
  screen('end')
  const [a,b]=players
@@ -192,18 +197,23 @@ $('setup').onsubmit=e=>{
  if(a.value.trim().toLocaleLowerCase('tr')===b.value.trim().toLocaleLowerCase('tr')){
  b.setCustomValidity('Farklı bir takma ad girin.');return b.reportValidity()
  }
- starter=0;start()
+ starter=0
+ if(room?.hostSelected)room.create()
+ else start()
 }
 $('again').onclick=()=>{starter=1-starter;start()}
-$('edit').onclick=()=>screen('home')
+$('edit').onclick=()=>{room?.leave();screen('home')}
 
 $('pause').onclick=()=>{
  if(!tick())return
  running=false
  draw()
  $('paused').showModal()
+ room?.paused()
 }
 $('resume').onclick=()=>{
+ if(room?.hosting&&!room.connected)return
+ room?.resume()
  $('paused').close()
  last=performance.now()
  running=true
@@ -213,6 +223,7 @@ $('paused').oncancel=e=>{
  $('resume').click()
 }
 $('menu').onclick=()=>{
+ room?.leave()
  $('paused').close()
  screen('home')
 }

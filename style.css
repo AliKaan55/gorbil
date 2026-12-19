@@ -242,3 +242,44 @@ body:has(#game:not([hidden])) header{display:none}
  #game article{grid-template-rows:10vh minmax(0,1fr) 12vh}
  #picker[open]{max-height:90vh}
 }
+#roles{display:flex;gap:6px;margin:0 0 18px}
+#roles button{flex:1;padding:11px 2px;font-size:clamp(13px,1.05vw,26px);box-shadow:none;white-space:nowrap}
+#roles button[aria-pressed=true],#accept{background:var(--ink);color:white}
+#digits{font-size:1.5em;letter-spacing:.18em}
+.roomPanel{width:min(96%,620px);margin:auto;text-align:center}
+#lobby{background:white;border:var(--line);border-radius:10px;box-shadow:var(--shadow);padding:clamp(14px,2vw,40px);width:min(94%,34em)}
+#code{font-size:clamp(40px,5vw,108px);letter-spacing:.08em;margin:.16em 0}
+#qr{width:min(28vh,65%);height:auto}
+#leave,#disconnect{margin-top:16px;padding:9px 14px;font-size:.86em}
+#game.hosted #actions{display:none}
+#game.hosted article{grid-template-rows:clamp(48px,10vh,220px) minmax(0,1fr);padding-bottom:1vh}
+#ref{display:grid;gap:10px}
+#refScores,#decisions,#tools{display:flex;gap:8px}
+#refScores div,#ref button{flex:1;min-width:0;padding:11px 2px}
+#refScores div{white-space:pre-line;overflow-wrap:anywhere;border:var(--line);border-radius:6px;font-weight:bold;background:white}
+#refScores div.active{background:#d9d0ff}
+#refScores div.active:last-child{background:#ffdfbd}
+#original{width:100%;height:clamp(110px,29vh,320px);object-fit:contain;background:white;border:var(--line);border-radius:6px}
+#answer{font-size:clamp(19px,3.1vh,30px);margin:0 0 5px;overflow-wrap:anywhere}
+#refCategory{font-size:.86em;color:var(--purple)}
+#refTurn{overflow-wrap:anywhere}
+#decisions button:first-child{background:#67e5ae}
+#decisions button:nth-child(2){background:#ffafa7}
+#decisions button:last-child{background:#ffdc62}
+#ref button:disabled{opacity:.55;cursor:default}
+#ref #disconnect{justify-self:center;margin:0;background:none;border:none;box-shadow:none;text-decoration:underline}
+body:has(#ref:not([hidden])) header{display:none}
+body:has(#ref:not([hidden])) main{min-height:100vh;padding:12px 0}
+@media(max-height:700px){
+ #ref{gap:6px}#original{height:22vh}#roles{margin-bottom:8px}
+ #roles button{padding:7px 2px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #home .intro{display:block}
+ #home h1{display:none}
+ #ref{grid-template-columns:35% 1fr;align-items:center}
+ #original{grid-column:1;grid-row:1/6;height:65vh}
+ #ref #disconnect{grid-column:1}
+ #ref #tools{grid-column:2;grid-row:6}
+ #qr{width:31vh}
+}
