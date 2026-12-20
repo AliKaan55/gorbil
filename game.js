@@ -138,12 +138,24 @@ function countdownTone(second){
  osc.start(t)
  osc.stop(t+.17)
 }
+// Shuffle before grouping so mixed categories have an equal chance for a shared answer.
+function answerKey(name){
+ return name.toLowerCase().normalize('NFD').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'')
+}
+function matchPool(source){
+ const chosen=new Map()
+ for(const card of shuffle([...source])){
+  const key=answerKey(card.answer)
+  if(!chosen.has(key))chosen.set(key,card)
+ }
+ return [...chosen.values()]
+}
 function start(){
  sounded.fill(0)
  room?.begin()
  players=inputs.map(input=>({name:input.value.trim(),ms:30000,points:0}))
  active=starter
- pool=selected.size?[...selected].flatMap(name=>categories.get(name)):cards
+ pool=matchPool(selected.size?[...selected].flatMap(name=>categories.get(name)):cards)
  deck=shuffle([...pool])
  log=[]
  panels.forEach((el,i)=>{
