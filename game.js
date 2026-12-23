@@ -15,6 +15,14 @@ function updateDisplay(){
  document.documentElement.dataset.display=phone?'phone':displayMode.value==='auto'?automatic:displayMode.value
  fitPhoto()
 }
+function photoWidth(native,available,profile,vector,screenWidth,pixelRatio=1){
+ if(vector)return Math.floor(available)
+ const tv=profile==='tv',phone=profile==='phone'
+ const floor=tv?.55:phone?.78:.65
+ const scale=tv?1.3*Math.max(1,screenWidth/2560):phone?1.4:1.22
+ const limit=Math.max(native*scale/pixelRatio,available*floor)
+ return Math.floor(Math.min(available,limit))
+}
 function fitPhoto(){
  const img=$('photo')
  if(!img.naturalWidth||!img.naturalHeight||$('game').hidden)return
@@ -22,8 +30,7 @@ function fitPhoto(){
  const profile=document.documentElement.dataset.display
  const phone=profile==='phone'
  const available=Math.min(stage.clientWidth*(phone ? .90:.98),stage.clientHeight*(phone ? .86:.98)*img.naturalWidth/img.naturalHeight)
- const limit=profile==='desktop'&&!img.src.endsWith('.svg')?Math.max(img.naturalWidth*1.22,available*.65):available
- img.style.width=Math.floor(Math.min(available,limit))+'px'
+ img.style.width=photoWidth(img.naturalWidth,available,profile,img.src.endsWith('.svg'),window.innerWidth,window.devicePixelRatio||1)+'px'
 }
 if(typeof window!=='undefined'){
  try{
